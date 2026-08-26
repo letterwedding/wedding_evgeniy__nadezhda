@@ -1,0 +1,642 @@
+@font-face {
+  font-family: "Bickham Wedding";
+  src: url("assets/bickham-script-three.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Patriciana Wedding";
+  src: url("assets/patriciana.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tilda Sans";
+  src: url("assets/tilda-sans.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4f2f1;
+  --paper-warm: #f0eeec;
+  --brown: #613126;
+  --brown-deep: #52271f;
+  --ink: #58342e;
+  --muted: #725b55;
+  --white: #fffdfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #d9d7d5;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.18), transparent 18%, transparent 82%, rgba(255,255,255,.18)),
+    #d9d7d5;
+  font-family: "Tilda Sans", "Avenir Next", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.28;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  color: rgba(82, 39, 31, .56);
+  background:
+    linear-gradient(135deg, transparent 49.8%, rgba(97, 49, 38, .14) 50%, transparent 50.2%),
+    linear-gradient(45deg, transparent 49.8%, rgba(97, 49, 38, .14) 50%, transparent 50.2%),
+    #d9d2cd;
+}
+
+.photo-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(97, 49, 38, .16);
+}
+
+.photo-placeholder span {
+  position: relative;
+  z-index: 1;
+  padding: 7px 16px;
+  border: 1px solid rgba(97, 49, 38, .24);
+  border-radius: 999px;
+  background: rgba(244, 242, 241, .72);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+p,
+h1,
+h2,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.invitation {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 34px rgba(45, 27, 22, .16);
+}
+
+.paper-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 12%, rgba(255,255,255,.55), transparent 38%),
+    var(--paper);
+}
+
+.hero {
+  width: 100%;
+  aspect-ratio: 151 / 189;
+  background: var(--brown-deep);
+}
+
+.display-title,
+.script-heading,
+.guest-greeting,
+.date strong,
+.names {
+  font-family: "Bickham Wedding", "Patriciana Wedding", cursive;
+  font-weight: 400;
+}
+
+.intro {
+  min-height: 960px;
+  padding: 58px 24px 96px;
+}
+
+.display-title {
+  color: var(--brown-deep);
+  font-size: clamp(92px, 27vw, 112px);
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.display-title span {
+  display: block;
+  height: 140px;
+  white-space: nowrap;
+}
+
+.display-title span:nth-child(1) {
+  transform: translateX(-82px);
+}
+
+.display-title span:nth-child(2) {
+  transform: translateX(-4px);
+}
+
+.display-title span:nth-child(3) {
+  transform: translateX(38px);
+}
+
+.guest-greeting {
+  max-width: 370px;
+  margin: 44px auto 0;
+  padding: 0 10px;
+  color: var(--brown-deep);
+  font-size: clamp(48px, 14vw, 62px);
+  font-weight: 400;
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+
+.intro > .invite-copy {
+  margin-top: 48px;
+  color: var(--muted);
+}
+
+.date {
+  margin-top: 57px;
+}
+
+.date strong,
+.date span {
+  display: block;
+}
+
+.date strong {
+  font-size: 90px;
+  line-height: .8;
+  color: var(--brown-deep);
+  white-space: nowrap;
+}
+
+.date span {
+  margin-top: 10px;
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+
+.brown-arch,
+.brown-capsule {
+  position: relative;
+  color: var(--white);
+  background: var(--brown);
+}
+
+.location {
+  z-index: 0;
+  min-height: 0;
+  margin-top: -34px;
+  padding: 88px 48px 96px;
+  overflow: hidden;
+  border-radius: 0;
+  background: transparent;
+}
+
+.location::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: -10%;
+  width: 166%;
+  height: 220%;
+  border-radius: 50%;
+  background: var(--brown);
+  pointer-events: none;
+}
+
+.location::before {
+  content: none;
+}
+
+.location > * {
+  position: relative;
+  z-index: 1;
+}
+
+.script-heading {
+  position: relative;
+  z-index: 1;
+  font-size: 66px;
+  line-height: .9;
+  color: var(--brown-deep);
+}
+
+.script-heading.light {
+  color: var(--white);
+}
+
+.location .script-heading {
+  margin-bottom: 44px;
+  font-size: 68px;
+  transform: translateX(20px);
+}
+
+.location-part + .location-part {
+  margin-top: 42px;
+}
+
+.location p {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.location p span {
+  color: #e6d7d1;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 138px;
+  min-height: 29px;
+  margin-top: 12px;
+  padding: 7px 19px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform .16s ease, background-color .16s ease, color .16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(1px) scale(.99);
+}
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.button-light {
+  color: var(--white);
+  background: rgba(255,255,255,.04);
+}
+
+.button-light:hover {
+  color: var(--brown-deep);
+  background: var(--white);
+}
+
+.venue-photo {
+  height: 540px;
+}
+
+.venue-photo img {
+  object-position: center center;
+}
+
+.timing {
+  min-height: 0;
+  padding: 68px 28px 52px;
+}
+
+.timing .script-heading {
+  margin-bottom: 20px;
+  font-size: 75px;
+}
+
+.schedule {
+  position: relative;
+  height: 345px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.timing-line {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 320px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(103, 63, 53, 0.15);
+  stroke-width: 0.75px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.schedule-item {
+  position: absolute;
+  z-index: 1;
+  width: 56%;
+}
+
+.schedule-item.left { left: 0; text-align: left; }
+.schedule-item.right { right: 0; text-align: right; }
+.schedule-item:nth-child(2) { top: 0; }
+.schedule-item:nth-child(3) { top: 92px; }
+.schedule-item:nth-child(4) { top: 184px; }
+.schedule-item:nth-child(5) { top: 276px; }
+
+.schedule time {
+  display: block;
+  font-family: "Patriciana Wedding", "Bickham Wedding", cursive;
+  font-size: 35px;
+  line-height: 1;
+  color: var(--brown-deep);
+}
+
+.schedule-item p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.12;
+}
+
+.dress-code {
+  padding: 62px 34px 100px;
+}
+
+.dress-code .script-heading {
+  margin-bottom: 38px;
+  font-size: 69px;
+}
+
+.dress-code p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.dress-code p + p {
+  margin-top: 24px;
+}
+
+.wishes {
+  width: calc(100% - 34px);
+  min-height: 760px;
+  margin: 0 auto;
+  padding: 105px 34px 118px;
+  overflow: hidden;
+  border-radius: 49% 49% 48% 48% / 16% 16% 15% 15%;
+}
+
+.wishes::before {
+  content: none;
+}
+
+.wishes::after {
+  content: "Wedding";
+  position: absolute;
+  right: -138px;
+  bottom: -54px;
+  color: rgba(255, 253, 250, .94);
+  font-family: "Bickham Wedding", "Patriciana Wedding", cursive;
+  font-size: 132px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+.wishes .script-heading {
+  margin-bottom: 50px;
+  font-size: 66px;
+}
+
+.wishes p {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.26;
+}
+
+.wishes p + p {
+  margin-top: 28px;
+}
+
+.questionnaire {
+  padding: 54px 28px 86px;
+}
+
+.questionnaire .script-heading {
+  margin-bottom: 28px;
+  font-size: 64px;
+}
+
+.questionnaire p {
+  color: var(--muted);
+}
+
+.questionnaire-intro {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.yandex-form {
+  width: 100%;
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.yandex-form iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 520px;
+  margin: 0 auto;
+}
+
+.button-brown {
+  min-width: 120px;
+  margin-top: 24px;
+  color: var(--white);
+  border-color: var(--brown);
+  background: var(--brown);
+}
+
+.button-brown:hover {
+  color: var(--brown);
+  background: transparent;
+}
+
+.contact {
+  width: calc(100% - 34px);
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 108px 32px 96px;
+  overflow: hidden;
+  border-radius: 49% 49% 48% 48% / 23% 23% 22% 22%;
+}
+
+.contact .script-heading {
+  margin-bottom: 44px;
+  font-size: 68px;
+}
+
+.contact p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.contact-phone {
+  display: inline-block;
+  margin-top: 30px;
+  color: var(--white);
+  font-size: 18px;
+  letter-spacing: .04em;
+  text-underline-offset: 5px;
+}
+
+.final {
+  min-height: 270px;
+  padding: 40px 18px 78px;
+}
+
+.final > p:first-child {
+  color: var(--muted);
+}
+
+.names {
+  margin-top: 20px;
+  color: var(--brown-deep);
+  font-size: 52px;
+  line-height: 1;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: .48;
+    filter: blur(3px);
+    scale: 1.035;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    scale: 1;
+  }
+}
+
+.hero img {
+  animation: heroReveal 1.45s cubic-bezier(.22, .7, .25, 1) both;
+}
+
+.reveal {
+  --reveal-x: 0px;
+  --reveal-y: 24px;
+  --reveal-delay: 0ms;
+  transition:
+    opacity .95s cubic-bezier(.22, .7, .25, 1),
+    translate .95s cubic-bezier(.22, .7, .25, 1),
+    scale 1.15s cubic-bezier(.22, .7, .25, 1),
+    filter .95s ease;
+  transition-delay: var(--reveal-delay);
+}
+
+.animations-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  filter: blur(2px);
+  translate: var(--reveal-x) var(--reveal-y);
+}
+
+.animations-ready .reveal-left:not(.is-visible) {
+  --reveal-x: -18px;
+  --reveal-y: 0px;
+}
+
+.animations-ready .reveal-right:not(.is-visible) {
+  --reveal-x: 18px;
+  --reveal-y: 0px;
+}
+
+.animations-ready .reveal-scale:not(.is-visible) {
+  --reveal-y: 0px;
+  scale: .965;
+}
+
+.animations-ready .reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  translate: 0 0;
+  scale: 1;
+}
+
+.timing-line path {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.8s cubic-bezier(.22, .7, .25, 1);
+}
+
+.animations-ready .timing-line:not(.is-visible) path {
+  stroke-dashoffset: 620;
+}
+
+.animations-ready .timing-line.is-visible path {
+  stroke-dashoffset: 0;
+}
+
+@media (max-width: 360px) {
+  body { font-size: 13px; }
+  .intro { min-height: 890px; }
+  .display-title { font-size: 88px; }
+  .display-title span { height: 126px; }
+  .display-title span:nth-child(1) { transform: translateX(-68px); }
+  .display-title span:nth-child(3) { transform: translateX(30px); }
+  .date strong { font-size: 64px; }
+  .script-heading { font-size: 59px; }
+  .location { padding-inline: 35px; }
+  .schedule time { font-size: 31px; }
+  .wishes { width: calc(100% - 22px); padding-inline: 24px; }
+  .contact { width: calc(100% - 22px); padding-inline: 24px; }
+  .names { font-size: 45px; }
+}
+
+@media (min-width: 700px) {
+  body { padding: 38px 0; }
+  .invitation { border-radius: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+
+  .hero img,
+  .reveal,
+  .timing-line path {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    scale: 1 !important;
+    translate: 0 0 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
